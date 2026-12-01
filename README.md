@@ -2,6 +2,15 @@
 
 Projeto de Processamento de Linguagem Natural (PLN) com avaliações reais de clientes da Americanas: auditoria da base, classificação de sentimento e descoberta de temas, terminando em recomendações exploratórias para o negócio.
 
+## Visualizações principais
+
+<p align="center">
+  <img src="images/matriz_confusao_linearsvc.png" width="45%" alt="Matriz de confusão do LinearSVC">
+  <img src="images/distribuicao_classes.png" width="50%" alt="Distribuição das classes de sentimento">
+</p>
+
+*À esquerda, a matriz de confusão do LinearSVC no teste: a maior parte dos erros está na classe neutra, confundida com positiva. À direita, o desbalanceamento das classes e o baseline de 60,7%.*
+
 ## Contexto e objetivo
 
 A base **B2W-Reviews01** reúne 132.373 avaliações de produtos publicadas na Americanas.com entre janeiro e maio de 2018. O objetivo foi responder: *é possível classificar automaticamente o sentimento das avaliações e identificar os assuntos que mais aparecem, de forma confiável?*
@@ -49,12 +58,7 @@ Resultados **registrados na execução original dos notebooks** (conjunto de tes
 | **TF-IDF + LinearSVC** | 83,38% | **0,6905** | 23,91% |
 | Word2Vec + Regressão Logística | 81,61% | 0,6265 | 10,13% |
 
-<p align="center">
-  <img src="images/matriz_confusao_linearsvc.png" width="45%" alt="Matriz de confusão do LinearSVC">
-  <img src="images/distribuicao_classes.png" width="50%" alt="Distribuição das classes de sentimento">
-</p>
 
-*À esquerda, a matriz de confusão do LinearSVC no teste: a maior parte dos erros está na classe neutra, confundida com positiva. À direita, o desbalanceamento das classes e o baseline de 60,7%.*
 
 - O **LinearSVC** foi escolhido para a análise de erros por ter o melhor Macro-F1.
 - Todos os modelos superam o baseline de 60,7%, mas a **classe neutra** é a mais difícil: 3 estrelas não significa neutralidade para o cliente (na base, 88,5% das avaliações de 3 estrelas recomendam o produto).
